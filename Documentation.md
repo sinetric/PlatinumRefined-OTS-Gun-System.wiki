@@ -1,0 +1,209 @@
+# Welcome to the PlatinumRefined-OTS-Gun-System wiki!
+
+Thanks for buying our gun-system, this wiki will go over the configurations and customizations you can do with our system.
+
+* General Configurations
+* Gun Configurations
+* Marker Loader Module
+* Projectile Loader Module
+* Gore Module
+
+These above are the only one you can mess around with, if you mess around with the other modules it might cause some issues.
+
+Made by Mememoxzine#9290
+
+
+
+***
+
+
+# General Configurations
+
+The system comes up with settings that you can change to your liking, to fit your expected gameplay.
+
+``` lua
+local configmodule = {
+	
+	--// MAIN, PLEASE EDIT WISELY \\--
+	
+	AllowDataManipulation = false, --// BOOL | Very critical, putting this on true may allow exploiters to manipulate/edit data configurations on your weapons (e.g Increasing damage, Increasing firerate)
+	
+	--// RENDERING
+	
+	MaxProjectileLimit = 200, --// POSITIVE NUMBER | Bigger and more chaotic games may need more projectile limit
+	DefaultProjectileLastTime = 15, --// INTEGER | Anything below -1 will make it not disappear until it hits (unless they are REALLY far away)
+	ProjectileList = {
+		Bullet = PL:newProjectile(ProjectileFolder.Bullet),
+	}, --// TABLE (S) | List of projectiles that can be spawned and their directory paths, put them under ProjectileLoader.Projectiles
+	DisplayGunPointIndicator = true, --// BOOLEAN (true/false) | Displays little circles that indicate where guns are pointed at
+	DisplayGunMissIndicator = false, --// BOOLEAN (true/false) | Displays little circles that indicate where missed bullets went (NOT RELATED TO GORE)
+	
+	MaxMarkerLimit = 50,
+	
+	ServerInstructedMarkerSetToOneClient = false, --// BOOL (true/false) (S) | Determines whether the markers that the server instructed the client to render would be able to be rendered by other clients
+	
+	ServerInstructedProjectileSetToOneClient = false, --// BOOL (true/false) (S) | Determines whether the projectiles that the server instructed the client to render would be able to be rendered by other clients	
+	
+	--// MOVEMENT SYSTEM
+	
+	BaseSpeed = 16,
+	
+	RunKeybind = Enum.KeyCode.LeftShift,
+	RunMultiplier = 1.5,
+	RunLERPALPHA = 0.3,
+	
+	CrouchKeybind = Enum.KeyCode.C,
+	CrouchLERPALPHA = 0.3,
+	CrouchMultiplier = 0.5,
+	
+	GetUpKeybind = Enum.KeyCode.X,
+	GetUpLERPALPHA = 0.3,
+	ProneMultiplier = 0.2,
+	
+	--[[
+		All custom movements should be configurable in their respective modules (S)
+		
+		@ GunSystemHandler.MovementSystem.CustomMovements
+	]]
+	
+	
+	--// GORE SYSTEM
+	
+	GoreEnabled = false,
+	
+	MaxBloodLimit = 1500,
+	BloodLastTime = 10,
+	BloodEmissionRate = 2,
+	BloodFlowSpeed = 3,
+	
+	GoreSystemGibModels = { --// GIB MODELS MUST BE PRESENT UNDER GORE MODULE
+		"Head",
+	},
+	
+	--// PART FRACTURE MODULE
+	
+	DebrisDespawn = true,
+	DebrisDespawnDelay = 10,
+	WeldDebris = false,
+	AnchorDebris = false,
+}
+```
+
+These are the default configurations and are subject to change, heres a detailed explanation for most of the non-self-explanatory settings.
+
+_**Main category:**_
+* **AllowDataManipulation** determines whether the server will allow spoofed data (manipulated data) from the client, this setting is currently experimental
+
+_**Rendering category:**_
+*  The **projectile list** is a dictionary of projectiles that have been loaded, you can add new projectiles by doing this
+
+![Making a new projectile](https://i.gyazo.com/0c5746113e7b9eb3edfae4759c5a10ba.gif)
+
+A more in-depth explanation about projectiles will be at the Projectiles section
+
+_**Movement system category:**_
+* **BaseSpeed** is the normal walkspeed of the player, and the multipliers are what the base speed will be multiplied by when doing such action; When you're sprinting, your walkspeed will be the (BaseSpeed * SprintMultiplier)
+
+_**Gore system category:**_
+* **GoreSystemGibModels** list is a dictionary that determines which character body parts can be mutilated, make sure the body parts you insert here have their specific models under GoreModule
+
+
+
+
+
+***
+
+# Gun Configurations
+
+```lua
+local module = {
+	AimmingOffset = {
+		X = 2,
+		Y = 2,
+		Z = 2,
+		
+		ZMin = 1,
+		ZMax = 2,
+	},
+	CamOffset = {
+		X = 2,
+		Y = 1.5,
+		Z = 5,
+		
+		ZMin = 3,
+		ZMax = 8,
+	},
+	
+	CrosshairSpread = {
+		Aimming = 0.01,
+		Default = 0.1,
+	},
+	
+	Recoil = {
+		MaxX = 24,
+		MaxY = 16,
+		MaxZ = 16,
+
+		MinX = 24,
+		MinY = -16,
+		MinZ = -16,
+	},
+	
+	GunSpread = {
+		X = 0.3,
+		Y = 0.3,
+		Z = 0.3,
+	},
+	
+	Damage = {
+		Legs = 13,
+		Limb = 13,
+		Torso = 17,
+		Head = 25,
+	},
+	
+	ReloadTime = 3,
+	
+	Mode = "Auto", --// Semi, Auto, Burst
+	BulletsPerShoot = 5,
+	BurstAmount = 3, --// Only works with burst
+	
+	isShotgun = true,
+	ShotgunPumpTime = 0.9,
+	ShotgunInsertTime = 0.3,
+	
+	Range = 999,
+	Firerate = 200, --// The higher, the faster | (60/Firerate)
+	
+	Projectile = "Bullet",
+	BulletHole = "BulletHole", --// The name of the bullet hole under MarkerLoader.Marker
+	
+	AIMFOV = 60,
+	DefaultFOV = 70,
+	
+	RecoilUpdateIncrement = 0.5,
+	RecoilDecayIncrement = 0.05,
+	
+	CamOffsetIncrement = 0.5,
+	AimmingTurnLinearInterpolation = 1,
+	TorsoTurnLinearInterpolation = 0.5,
+	CameraUpdateLinearInterpolation = 0.2,
+}
+
+return module
+```
+
+* **AimmingOffset** and CamOffset determines the camera offset position when aimming and when not aimming
+* **CrosshairSpread** determines the offset spread on the crosshairs
+* **GunSpread**; self explanatory
+* **Recoil Max** determines the maximum recoil gain, and the min determines the minimum recoil gain.
+
+* **Projectile and BulletHole** determines the type of projectile and bullethole the gun uses, this projectile must be under projectile loader and the bullethole should be under marker loader
+
+* **RecoilUpdateIncrement** determines the linear interpolation alpha of recoil gain
+* **RecoilDecayIncrement** determines the linear interpolation alpha of recoil loss/decay
+* **CamOffsetIncrement** determines the linear interpolation alpha of cam offset movement
+* **AimmingTurnLinearInterpolation** determines the linear interpolation alpha of aimming
+* **TorsoTurnLinearInterpolation** determines the linear interpolation alpha of the players torso turning
+* **CameraUpdateLinearInterpolation** determines the linear interpolation alpha of the camera updating position
+
