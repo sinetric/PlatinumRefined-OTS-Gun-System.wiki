@@ -26,6 +26,7 @@ local configmodule = {
 	
 	--// MAIN, PLEASE EDIT WISELY \\--
 	
+        RigType = Enum.HumanoidRigType.R15, --// Custom rig type is currently NOT supported
 	AllowDataManipulation = false, --// BOOL | Very critical, putting this on true may allow exploiters to manipulate/edit data configurations on your weapons (e.g Increasing damage, Increasing firerate)
 	
 	--// RENDERING
