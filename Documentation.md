@@ -198,7 +198,11 @@ return module
 * **GunSpread**; self explanatory
 * **Recoil Max** determines the maximum recoil gain, and the min determines the minimum recoil gain.
 
+
+
 * **Projectile and BulletHole** determines the type of projectile and bullethole the gun uses, this projectile must be under projectile loader and the bullethole should be under marker loader
+
+
 
 * **RecoilUpdateIncrement** determines the linear interpolation alpha of recoil gain
 * **RecoilDecayIncrement** determines the linear interpolation alpha of recoil loss/decay
@@ -207,3 +211,58 @@ return module
 * **TorsoTurnLinearInterpolation** determines the linear interpolation alpha of the players torso turning
 * **CameraUpdateLinearInterpolation** determines the linear interpolation alpha of the camera updating position
 
+
+***
+
+
+
+## Beyond this point, it is recommended to have previous scripting experience with modules and Lua in general [!]
+
+
+
+
+***
+
+
+
+# MarkerLoader
+
+
+In order to edit markers, you need to open the specific modules in MarkerModule folder that have the same name as the marker that is in the Marker folder.
+
+![image](https://user-images.githubusercontent.com/79014070/160636979-a84e5052-83e2-43cd-8b52-a73796f82a6a.png)
+
+I'm going to be editing BulletHole marker, I can go ahead and open the BulletHole module and I should be able to edit it.
+
+```lua
+local module = {
+	OverrideLimit = false,
+	LastingTime = 5, 
+}
+
+function module:Emit(newMarker)
+	newMarker.ParticleEmitter.Acceleration = Vector3.new(math.random(-15, 15), -8, math.random(-15, 15))
+	task.wait(0.2)
+	newMarker.ParticleEmitter.Enabled = false
+end
+
+return module
+```
+
+These can be edited:
+* **OverrideLimit** determines whether the marker should override marker spawn limit
+* **LastingTime** determines how long the marker will last
+
+* function **Emit()** fires every time a marker is spawned and the requirer specifically wants to start/emit the marker (newMarker: Instance (an instance of a marker that want to be emitted/started)
+
+An example of making a new marker: https://youtu.be/7CSMsQuNfPc
+
+** The lag had nothing to do with the gun system **
+
+
+
+***
+
+
+
+# Projectile Loader Module
