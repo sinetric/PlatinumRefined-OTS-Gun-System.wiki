@@ -272,7 +272,7 @@ Making a new projectile: https://youtu.be/2k_rOiw8mPw
 
 Just like MarkerLoader, you must have the name of the Projectile and also have a module script with the same name of it in ProjectileModules.
 
-Configurable values:
+Module script from the video:
 ```lua
 local module = {
 	Velocity = 300, --// Speed of the bullet
@@ -282,6 +282,94 @@ local module = {
 		OnDespawn = true, --// Call the function? (BOOL) | RECOMMENDED NIL, otherwise it will delay the despawning
 	},
 }
+
+function OnHitFunc(hitData, proj)
+	--[[
+		{
+		isHitCharacter = boolean,
+		HitNormal = RaycastResult.Normal,
+		HitPosition = RaycastResult.Position,
+		HitInstance = RaycastResult.Instance
+		isHit = boolean,
+		timeTakenToHit = (startPos - hitPosition).Magnitude/Velocity
+		}
+	]]
+	
+	print(hitData)
+	
+	if (hitData.HitPosition - workspace.CurrentCamera.CFrame.Position).Magnitude < 30 then
+		if hitData.isHitCharacter then
+			local part = Instance.new("Part")
+			part.Parent = hitData.HitInstance
+			part.CanQuery = false
+			part.Transparency = 1
+			part.Position = hitData.HitPosition
+			part.Size = Vector3.new(0.01, 0.01, 0.01)
+
+			local randomSound = script.Parent.Parent.Projectiles[script.Name]["Flesh" .. tostring(math.random(1, 4))]:Clone()
+			randomSound.Parent = part
+
+			randomSound:Play()
+
+			game.Debris:AddItem(part, randomSound.TimeLength)
+		else
+			local part = Instance.new("Part")
+			part.Parent = hitData.HitInstance
+			part.CanQuery = false
+			part.Transparency = 1
+			part.Position = hitData.HitPosition
+			part.Size = Vector3.new(0.01, 0.01, 0.01)
+
+			local randomSound = script.Parent.Parent.Projectiles[script.Name]["Whiz" .. tostring(math.random(1, 4))]:Clone()
+			randomSound.Parent = part
+
+			randomSound:Play()
+
+			game.Debris:AddItem(part, randomSound.TimeLength)
+		end
+	end
+	
+	--[[local explosion = Instance.new("Explosion")
+	explosion.Parent = hitData.HitInstance
+	explosion.Position = hitData.HitPosition
+	explosion.Visible = true]]
+end
+
+function OnDespawnFunc()
+	
+end
+
+function OnProject(startPos, endPos, projectile, hitData)
+	local newBv = Instance.new("BodyVelocity")
+	newBv.Parent = projectile
+	newBv.Velocity = (endPos - startPos).Unit * module.Velocity
+	
+	projectile.CFrame = CFrame.new(startPos, endPos)
+
+	game.Debris:AddItem(projectile, (startPos - endPos).Magnitude/module.Velocity)
+	
+	task.spawn(function()
+		task.wait((startPos - endPos).Magnitude/module.Velocity)
+
+		if hitData then
+			if hitData.isHit then
+				OnHitFunc(hitData, projectile)
+			end
+		end
+		
+		if module.Events.OnDespawn then
+			OnDespawnFunc()
+		end
+	end)
+end
+
+function module:Project(...)
+	--print(...)
+	OnProject(...)
+end
+
+return module
+
 ```
 
 OnDespawn is currently experimental.
