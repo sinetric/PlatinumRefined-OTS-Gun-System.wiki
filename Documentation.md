@@ -258,7 +258,7 @@ These can be edited:
 
 An example of making a new marker: https://youtu.be/7CSMsQuNfPc
 
-** The lag had nothing to do with the gun system **
+**The lag had nothing to do with the gun system**
 
 
 
@@ -267,3 +267,23 @@ An example of making a new marker: https://youtu.be/7CSMsQuNfPc
 
 
 # Projectile Loader Module
+
+Making a new projectile: https://youtu.be/2k_rOiw8mPw
+
+Just like MarkerLoader, you must have the name of the Projectile and also have a module script with the same name of it in ProjectileModules.
+
+Configurable values:
+```lua
+local module = {
+	Velocity = 300, --// Speed of the bullet
+	PenetrationIntensity = 30, --// Each roblox material has different penetration resistance, it will penetrate if the intensity is higher than the resistance
+	Events = {
+		OnHit = true, --// Call the function? (BOOL) | Calls everytime a part is hit
+		OnDespawn = true, --// Call the function? (BOOL) | RECOMMENDED NIL, otherwise it will delay the despawning
+	},
+}
+```
+
+OnDespawn is currently experimental.
+
+OnHit and OnDespawn has their corresponding functions inside the module, you can do anything with it, really.
