@@ -12,7 +12,7 @@ These above are the only one you can mess around with, if you mess around with t
 
 Made by Mememoxzine#9290
 
-
+**DO NOT ATTEMPT TO SHARE YOUR KEY OR SHARE THE GUN SYSTEM, DOING SO WILL GET YOUR KEY AND USERNAME BLACKLISTED FROM OUR DATABASE**
 
 ***
 
@@ -26,10 +26,15 @@ local configmodule = {
 	
 	--// MAIN, PLEASE EDIT WISELY \\--
 	
-        RigType = Enum.HumanoidRigType.R15, --// Custom rig type is currently NOT supported
+	RigType = Enum.HumanoidRigType.R15, --// Any character that does not have this RigType will experience an error
 	AllowDataManipulation = false, --// BOOL | Very critical, putting this on true may allow exploiters to manipulate/edit data configurations on your weapons (e.g Increasing damage, Increasing firerate)
 	
 	--// RENDERING
+	
+	EnableEnemyHealthDisplay = true,
+	EnemyHealthDisplayDuration = 5,
+	
+	GunUI3DEnabled = true, --// 3D UI
 	
 	MaxProjectileLimit = 200, --// POSITIVE NUMBER | Bigger and more chaotic games may need more projectile limit
 	DefaultProjectileLastTime = 15, --// INTEGER | Anything below -1 will make it not disappear until it hits (unless they are REALLY far away)
@@ -61,6 +66,20 @@ local configmodule = {
 	GetUpLERPALPHA = 0.3,
 	ProneMultiplier = 0.2,
 	
+	AtEaseKeybind = Enum.KeyCode.F, --// WIP, IT DOES NOTHING AS OF NOW
+	CanShootWhileAtEase = false, --// WIP, IT DOES NOTHING AS OF NOW
+	
+	CustomMovements = {
+		Dash = {
+			Input = Enum.KeyCode.E,
+			Name = "Dash", -- Must be the same name as the module over in ServerScriptService
+		},
+		Slide = {
+			Input = Enum.KeyCode.LeftControl,
+			Name = "Slide", -- Must be the same name as the module over in ServerScriptService
+		},
+	},
+	
 	--[[
 		All custom movements should be configurable in their respective modules (S)
 		
@@ -81,12 +100,18 @@ local configmodule = {
 		"Head",
 	},
 	
-	--// PART FRACTURE MODULE
+	--// PART FRACTURE MODULE, UNUSED
 	
 	DebrisDespawn = true,
 	DebrisDespawnDelay = 10,
 	WeldDebris = false,
 	AnchorDebris = false,
+	
+	--// BULLET HOLE
+	
+	BulletCloseBaseTransparency = 0.2, --// 0 <= x <= 1
+	BulletCloseIntensity = 1, --// Whenever a bullet nearly hits a player, their camera darkens
+	BulletCloseDistance = 15, --// The distance, in studs
 }
 ```
 
